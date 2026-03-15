@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQL Injection Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>SQL Injection Detection</h2>
+
+    <input type="text" id="query" placeholder="Enter text to check for SQL Injection">
+
+    <button onclick="checkSQL()">CHECK</button>
+
+    <div id="result"></div>
+
+</div>
+
+
+<script>
+
+async function checkSQL(){
+
+    const query = document.getElementById("query").value;
+
+    const response = await fetch("http://127.0.0.1:5000/predict",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({text:query})
+    });
+
+    const data = await response.json();
+
+    const resultDiv = document.getElementById("result");
+
+    if(data.prediction === "Safe"){
+        resultDiv.innerHTML = "✔ Result: Safe";
+        resultDiv.className = "safe";
+    }
+    else{
+        resultDiv.innerHTML = "❌ Result: Malicious";
+        resultDiv.className = "malicious";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
